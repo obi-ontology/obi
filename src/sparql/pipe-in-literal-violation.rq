@@ -1,0 +1,16 @@
+# String values must not contain a pipe character.
+# In ROBOT templates the pipe is reserved for SPLIT=|.
+# See https://github.com/obi-ontology/obi/issues/2024
+# Two properties are skipped until their issues are settled:
+# IEDB alternative term (OBI:9991118), see https://github.com/obi-ontology/obi/issues/2024
+# ontology term requester (IAO:0000234), see https://github.com/obi-ontology/obi/issues/2025
+
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?s ?p ?value
+WHERE {
+  ?s ?p ?value .
+  FILTER (isLiteral(?value))
+  FILTER (CONTAINS(STR(?value), "|"))
+  FILTER (?p NOT IN (obo:OBI_9991118, obo:IAO_0000234))
+}
